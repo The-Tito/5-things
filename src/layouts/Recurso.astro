@@ -1,9 +1,12 @@
 ---
-/* Recurso suelto (prompt, plantilla…): portada sencilla, cuerpo del .mdx, bloque final. */
+/* Recurso suelto (prompt, plantilla…): portada sencilla, cuerpo del .mdx, bloque final.
+   Si tiene `temas`, lleva barra de progreso y contador como las guías. */
 import type { CollectionEntry } from "astro:content";
 import Base from "./Base.astro";
 import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
+import Topbar from "../components/Topbar.astro";
+import Tally from "../components/Tally.astro";
 import { resaltado, sinMarcas } from "../lib/texto";
 
 interface Props { entry: CollectionEntry<"recursos"> }
@@ -20,12 +23,15 @@ const base = import.meta.env.BASE_URL;
   ogImageAlt={data.og.alt}
   noindex={data.borrador}
   guide={data.guide}
+  total={data.temas?.length}
 >
+  {data.temas && <Topbar titulo={titulo} temas={data.temas} />}
   <main class={`wrap t-${data.portada.color}`} id="inicio">
-    <section class="cover cover--recurso">
+    <section class="cover cover--recurso" data-cover={data.temas ? "" : undefined}>
       <a class="kicker" href={base}>Recursos <b>{data.etiqueta}</b></a>
       <h1 class="display" set:html={resaltado(data.titulo)} />
       <p class="lede">{data.lede}</p>
+      {data.temas && <Tally temas={data.temas} />}
     </section>
 
     <slot />

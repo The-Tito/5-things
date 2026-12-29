@@ -1,5 +1,12 @@
 # Cambios
 
+## Sin publicar
+
+- Recurso nuevo «5 proyectos para empezar»: qué debe hacer cada uno, en qué orden armarlo y la señal para avanzar.
+- En borrador (sin aparecer en la portada): «5 juegos para empezar» y «Tu profe de programación».
+- Los recursos pueden llevar tarjetas con casillas, barra de progreso y contador con el campo `temas`.
+- Componentes `<Block>`, `<Avanza>` y `<Terminal>`.
+
 ## 1.4.0 · 12 nov 2026
 
 - Recurso nuevo «Elige tus conectores»: prompt que te dice qué conectar a tu IA y con qué permisos, más una lista de 7 conectores útiles con su nivel de riesgo y su imagen para compartir.

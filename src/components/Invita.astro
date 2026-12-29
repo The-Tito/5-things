@@ -1,0 +1,13 @@
+---
+/* Invitación destacada al inicio de una página, con botón al perfil. */
+import Btn from "./Btn.astro";
+import { SITE } from "../site";
+interface Props { label: string; title: string; button?: string; track?: string }
+const { label, title, button = "Ir a mi perfil", track } = Astro.props;
+---
+<aside class="invita">
+  <p class="label">{label}</p>
+  <h2 class="h3">{title}</h2>
+  <div class="invita__txt"><slot /></div>
+  <Btn href={SITE.perfil} meta={`${SITE.usuario} en Instagram`} track={track} data-perfil-link>{button}</Btn>
+</aside>

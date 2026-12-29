@@ -5,6 +5,8 @@ import type { CollectionEntry } from "astro:content";
 import Base from "./Base.astro";
 import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
+import Topbar from "../components/Topbar.astro";
+import Tally from "../components/Tally.astro";
 import { SITE } from "../site";
 import { resaltado, sinMarcas } from "../lib/texto";
 
@@ -26,20 +28,7 @@ const base = import.meta.env.BASE_URL;
   guide={data.guide}
   total={total}
 >
-  <!-- Barra de progreso fija (aparece al pasar la portada) -->
-  <header class="topbar" aria-label="Tu progreso">
-    <div class="wrap topbar__in">
-      <a class="topbar__title" href="#inicio">{titulo}</a>
-      <div class="topbar__progress">
-        <ul class="dots" aria-label="Ir a un tema">
-          {data.temas.map((t, i) => (
-            <li><a href={`#t${i + 1}`} class={`t-${t.color}`} data-dot={i + 1} aria-label={`${i + 1} · ${t.corto}`}></a></li>
-          ))}
-        </ul>
-        <span class="count-pill"><span data-count>0</span>/{total}</span>
-      </div>
-    </div>
-  </header>
+  <Topbar titulo={titulo} temas={data.temas} />
 
   <main class="wrap" id="inicio">
     <section class="cover" data-cover>
@@ -48,15 +37,7 @@ const base = import.meta.env.BASE_URL;
       <p class="lede">{data.lede}</p>
       <p class="byline">Por <a href={SITE.perfil} target="_blank" rel="noopener" data-perfil-link>{SITE.usuario}</a> · {SITE.bio.charAt(0).toLowerCase() + SITE.bio.slice(1).replace(/\.$/, "")}</p>
 
-      <div class="tally">
-        <div class="tally__num" aria-hidden="true"><span data-count>0</span></div>
-        <div class="tally__txt">
-          <strong><span class="tally__todo">de {total} hechos</span><a class="tally__done" href="#cierre">de {total} · ¿y ahora? ↓</a></strong>
-          <div class="tally__bar" aria-hidden="true">
-            {data.temas.map((t, i) => <i class={`t-${t.color}`} data-bar={i + 1}></i>)}
-          </div>
-        </div>
-      </div>
+      <Tally temas={data.temas} />
     </section>
 
     <aside class="note" aria-label="Cómo usar esta guía">

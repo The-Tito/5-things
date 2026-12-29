@@ -1,0 +1,216 @@
+---
+guide: proyectos
+etiqueta: Proyectos
+titulo: 5 *proyectos* para empezar
+lede: Van del más fácil al más difícil. Cada uno trae qué debe hacer, en qué orden armarlo y la señal para pasar al siguiente.
+descripcion: 5 proyectos para aprender a programar desde cero, paso por paso y con la señal para pasar al siguiente. Por @_antonio.selvas.
+og:
+  titulo: 5 proyectos para empezar a programar
+  descripcion: Qué debe hacer cada uno, en qué orden armarlo y cuándo pasar al siguiente.
+  imagen: assets/og/5-proyectos.png
+  alt: "5 proyectos para empezar a programar, del más fácil al más difícil"
+portada:
+  emoji: 🪜
+  color: amarillo
+  resumen: 5 proyectos del más fácil al más difícil, paso por paso y con la señal para avanzar.
+  accion: Ver los proyectos
+actualizado: 2026-12-29
+temas:
+  - { corto: Adivina el número, color: rosa }
+  - { corto: Control de gastos, color: amarillo }
+  - { corto: ¿Me llevo paraguas?, color: azul }
+  - { corto: Tu página en internet, color: verde }
+  - { corto: Algo para alguien real, color: lila }
+cta:
+  canal:
+    label: Canal de difusión
+    title: ¿En cuál vas?
+    body: "En mi canal voy compartiendo lo que estoy construyendo, lo que se me rompe y lo que sí me funcionó."
+    button: Unirme al canal
+    meta: Sin spam · tres mensajes a la semana
+  perfil:
+    label: ¿En cuál vas?
+    title: Enséñame el que termines
+    body: "Mándamelo por DM y lo subo a mis historias. Voy subiendo lo que construyo, lo que se me rompe y lo que sí me funcionó."
+    button: Ir a mi perfil
+    fine: ¿Te atoraste? Cuéntame en cuál y en qué paso.
+---
+import Btn from "../../components/Btn.astro";
+import ShareButton from "../../components/ShareButton.astro";
+import Invita from "../../components/Invita.astro";
+import Terminal from "../../components/Terminal.astro";
+import Card from "../../components/guia/Card.astro";
+import Block from "../../components/guia/Block.astro";
+import Avanza from "../../components/guia/Avanza.astro";
+import Section from "../../components/guia/Section.astro";
+
+<Invita label="Quiero ver el tuyo" title="Mándame tu proyecto por DM y lo subo a mis historias" button="Mándamelo por Instagram" track="mandar-proyecto">
+  Cuando termines uno, mándame una captura o un video, aunque esté feo. Dime cuál de los cinco es y si quieres que te etiquete.
+</Invita>
+
+<aside class="note" aria-label="Cómo usar esta lista">
+  <p class="label">Cómo usar esta lista</p>
+  <ul class="note__lines">
+    <li>Empieza por el 1, aunque se vea fácil.</li>
+    <li>Avanza cuando cumplas la señal, no cuando te aburras.</li>
+    <li>La IA te puede explicar. El código lo escribes tú.</li>
+  </ul>
+</aside>
+
+<Section id="empezar-title" label="Antes del primero" title="Qué necesitas">
+  Una computadora y Python, que se descarga gratis en [python.org](https://www.python.org/downloads/). Los ejemplos están en Python, pero si ya empezaste con otro lenguaje, los proyectos son los mismos.
+
+  <div class="step__actions">
+    <ShareButton />
+  </div>
+</Section>
+
+<div class="cards">
+
+<Card n={1} color="rosa" emoji="🎲" title="Adivina el número" etiqueta="Proyecto">
+  <Terminal archivo="adivina.py" lineas={["Pienso en un número del 1 al 100.", "> 50", "Más alto.", "> 75", "Más bajo.", "> 63"]} fin="¡Ese es! Lo lograste en 3." />
+
+  <Block label="Qué debe hacer">
+    - Elegir un número del 1 al 100 sin que lo veas.
+    - Decirte «más alto» o «más bajo» hasta que aciertes.
+    - Mostrar cuántos intentos hiciste.
+    - Si escribes una letra, pedirte un número y seguir.
+  </Block>
+
+  <Block label="Ármalo en este orden">
+    1. Deja un número fijo, por ejemplo 63. Pide uno y di si es igual.
+    2. Agrega las otras dos respuestas: «más alto» y «más bajo».
+    3. Haz que se repita hasta que aciertes.
+    4. Cuenta los intentos.
+    5. Ahora sí, cambia el 63 por un número al azar.
+    6. Escribe una letra a propósito. Se va a romper: arréglalo.
+  </Block>
+
+  <Block label="Aprendes">
+    Condiciones y bucles.
+
+    <Btn href="https://docs.python.org/es/3/tutorial/controlflow.html" meta="Tutorial oficial de Python · en español" track="ayuda-01">Condiciones y bucles, explicados</Btn>
+  </Block>
+
+  <Avanza n={1} share>Cuenta tus intentos y no se rompe si escribes una letra.</Avanza>
+</Card>
+
+<Card n={2} color="amarillo" emoji="💸" title="Control de gastos" etiqueta="Proyecto">
+  <Terminal archivo="gastos.py" lineas={["> agregar tacos 85", "Guardado.", "> agregar camión 12", "Guardado.", "> total"]} fin="Llevas $97." />
+
+  <Block label="Qué debe hacer">
+    - Agregar un gasto con nombre y cantidad.
+    - Mostrar la lista y el total.
+    - Borrar un gasto.
+    - Guardar todo en un archivo, para que siga ahí cuando lo vuelvas a abrir.
+  </Block>
+
+  <Block label="Ármalo en este orden">
+    1. Haz una lista con dos gastos escritos por ti y muéstralos.
+    2. Suma las cantidades y enseña el total.
+    3. Deja que la persona agregue un gasto.
+    4. Deja que borre uno.
+    5. Pon cada acción en su propia función: agregar, borrar, total.
+    6. Guarda la lista en un archivo y léela al abrir.
+  </Block>
+
+  <Block label="Aprendes">
+    Listas, funciones y archivos.
+
+    <Btn href="https://docs.python.org/es/3.13/tutorial/inputoutput.html" meta="Tutorial oficial de Python · en español" track="ayuda-02">Leer y escribir archivos</Btn>
+  </Block>
+
+  <Avanza n={2} share>Lo cierras, lo abres y tus gastos siguen ahí.</Avanza>
+</Card>
+
+<Card n={3} color="azul" emoji="☂️" title="¿Me llevo paraguas?" etiqueta="Proyecto">
+  <Terminal archivo="clima.py" lineas={["¿En qué ciudad estás?", "> Bogotá", "Buscando el clima…", "16 °C, lluvia por la tarde."]} fin="Sí, llévatelo." />
+
+  <Block label="Qué debe hacer">
+    - Pedirte una ciudad.
+    - Preguntarle el clima a una API gratuita.
+    - Contestar sí o no, con la temperatura.
+    - Avisar si la ciudad no existe o si no hay internet.
+  </Block>
+
+  <Block label="Ármalo en este orden">
+    1. Abre [esta búsqueda de Bogotá](https://geocoding-api.open-meteo.com/v1/search?name=Bogota&count=1&language=es) en tu navegador. Eso es lo que contesta una API: busca `latitude` y `longitude`.
+    2. Abre [el clima de ese punto](https://api.open-meteo.com/v1/forecast?latitude=4.61&longitude=-74.08&current=temperature_2m&daily=precipitation_probability_max&timezone=auto&forecast_days=1). Ahí vienen la temperatura, `temperature_2m`, y la probabilidad de lluvia: `precipitation_probability_max`
+    3. Haz las mismas dos consultas desde tu código, primero con Bogotá fija.
+    4. Cambia Bogotá por la ciudad que escriba la persona.
+    5. Decide desde qué porcentaje de lluvia dices que sí.
+    6. Escribe una ciudad inventada: la respuesta llega sin `results`. Que tu programa avise.
+    7. Apaga el wifi y pruébalo otra vez.
+  </Block>
+
+  <Block label="Aprendes">
+    Pedirle datos a una API.
+
+    <Btn href="https://open-meteo.com/en/docs" meta="Gratis para uso personal, sin registro · en inglés" track="ayuda-03">Open-Meteo, la API del clima</Btn>
+  </Block>
+
+  <Avanza n={3} share>Escribes una ciudad que no existe y te avisa sin tronar.</Avanza>
+</Card>
+
+<Card n={4} color="verde" emoji="🌐" title="Tu página en internet" etiqueta="Proyecto">
+  <Terminal archivo="index.html" lineas={["<h1>Hola, soy ______</h1>", "<p>Estoy aprendiendo", "   a programar.</p>", "<a>Mis proyectos</a>"]} fin="✓ Publicada" />
+
+  <Block label="Qué debe hacer">
+    - Decir quién eres y qué estás aprendiendo.
+    - Mostrar tus tres proyectos anteriores.
+    - Verse bien en celular y en computadora.
+    - Estar publicada, para que la mandes con un link.
+  </Block>
+
+  <Block label="Ármalo en este orden">
+    1. Escribe solo el texto en HTML. Sin colores todavía.
+    2. Agrega tus tres proyectos: qué hace cada uno y qué te costó.
+    3. Ahora el CSS: letra, colores y espacios.
+    4. Haz angosta la ventana del navegador y arregla lo que se salga.
+    5. Súbela a GitHub y publícala con GitHub Pages.
+    6. Mándasela a alguien y pídele una captura desde su celular.
+  </Block>
+
+  <Block label="Aprendes">
+    HTML, CSS y publicar.
+
+    <Btn href="https://developer.mozilla.org/es/docs/Learn_web_development/Getting_started/Your_first_website" meta="MDN · en español" track="ayuda-04">Tu primer sitio web</Btn>
+
+    Para el paso 5: [guía rápida de GitHub Pages](https://docs.github.com/es/pages/quickstart), en español.
+  </Block>
+
+  <Avanza n={4} share>Alguien la abre desde su celular y se ve bien.</Avanza>
+</Card>
+
+<Card n={5} color="lila" emoji="🤝" title="Algo para alguien real" etiqueta="Proyecto">
+  <Terminal archivo="proyecto_real" lineas={["¿Para quién? Tu tía, tu equipo,", "la tiendita de la esquina.", "¿Qué hace hoy a mano?"]} fin="Eso es lo que vas a construir." />
+
+  <Block label="Qué debe hacer">
+    - Resolver una sola cosa que alguien hace a mano.
+    - Guardar la información en una base de datos.
+    - Poder usarse sin que tú la expliques.
+  </Block>
+
+  <Block label="Ármalo en este orden">
+    1. Pregúntale a una persona qué hace a mano y le quita tiempo. Pídele que te enseñe cómo lo hace hoy.
+    2. Elige una sola cosa. Escríbela en una frase.
+    3. Dibuja en papel las pantallas y qué datos vas a guardar.
+    4. Construye lo mínimo que ya le sirva.
+    5. Dásela sin explicarle nada y mira dónde se atora.
+    6. Arregla eso primero. Luego vuelve al paso 5.
+  </Block>
+
+  <Block label="Aprendes">
+    Juntar todo, ahora con base de datos.
+
+    <Btn href="https://docs.python.org/es/3/library/sqlite3.html#tutorial" meta="Ya viene con Python · en español" track="ayuda-05">SQLite, una base de datos en un archivo</Btn>
+  </Block>
+
+  <Avanza n={5} ultimo share>Lo usa sin que tú estés a un lado explicando.</Avanza>
+</Card>
+
+</div>
+
+<Section id="atorado-title" label="Si te atoras" title="Pide una pista, no el código">
+  En [Antes de la carrera](/5-things/antes-de-la-carrera/#t5) hay tres prompts para que la IA te explique sin resolverte. Si te lo hace ella, el que no aprende eres tú.
+</Section>

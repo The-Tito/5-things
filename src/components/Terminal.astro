@@ -1,0 +1,10 @@
+---
+/* Ventana de ejemplo: cómo se ve el programa funcionando.
+   Las líneas que empiezan con «> » son lo que escribe la persona; `fin` se resalta. */
+interface Props { archivo: string; lineas: string[]; fin?: string }
+const { archivo, lineas, fin } = Astro.props;
+---
+<figure class="term">
+  <figcaption class="term__bar"><i></i><i></i><i></i><span>{archivo}</span></figcaption>
+  <pre class="term__body">{lineas.map((l) => <span class:list={["term__l", { "term__l--in": l.startsWith("> ") }]}>{l}</span>)}{fin && <strong class="term__l term__l--fin">{fin}</strong>}</pre>
+</figure>
