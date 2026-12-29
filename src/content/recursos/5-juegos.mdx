@@ -1,0 +1,125 @@
+---
+guide: juegos
+etiqueta: Juegos
+titulo: 5 *juegos* para empezar
+lede: Para aprender a programar jugando, en este orden. Se abren en el navegador, sin instalar nada.
+descripcion: 5 juegos en español para empezar a programar, en orden y con la señal para pasar al siguiente. Por @_antonio.selvas.
+og:
+  titulo: 5 juegos para empezar a programar
+  descripcion: En orden, en español y sin instalar nada. Con la señal para pasar al siguiente.
+  imagen: assets/og/5-juegos.png
+  alt: "5 juegos para empezar a programar, en orden"
+portada:
+  emoji: 🎮
+  color: rosa
+  resumen: 5 juegos en español y sin instalar nada, en orden, para perderle el miedo a programar.
+  accion: Ver los juegos
+actualizado: 2027-01-02
+# Quita esta línea el día que salga el carrusel, después de probar los juegos en el celular.
+borrador: true
+temas:
+  - { corto: Blockly Games, color: amarillo }
+  - { corto: CodeCombat, color: rosa }
+  - { corto: Learn Git Branching, color: verde }
+  - { corto: SQL Island, color: azul }
+  - { corto: Flexbox Froggy, color: lila }
+cta:
+  canal:
+    label: Canal de difusión
+    title: ¿En cuál te atoraste?
+    body: "En mi canal voy compartiendo lo que estoy construyendo, lo que se me rompe y lo que sí me funcionó."
+    button: Unirme al canal
+    meta: Sin spam · tres mensajes a la semana
+  perfil:
+    label: ¿Ya jugaste?
+    title: Cuéntame en cuál te atoraste
+    body: "Respóndeme por DM con el juego y el nivel. Voy subiendo lo que construyo, lo que se me rompe y lo que sí me funcionó."
+    button: Ir a mi perfil
+---
+import Btn from "../../components/Btn.astro";
+import ShareButton from "../../components/ShareButton.astro";
+import Card from "../../components/guia/Card.astro";
+import Block from "../../components/guia/Block.astro";
+import Avanza from "../../components/guia/Avanza.astro";
+import Section from "../../components/guia/Section.astro";
+
+<aside class="note" aria-label="Cómo usar esta lista">
+  <p class="label">Cómo usar esta lista</p>
+  <ul class="note__lines">
+    <li>Van en orden: primero lo mueves, luego le pones nombre.</li>
+    <li>Pasa al siguiente cuando cumplas la señal.</li>
+    <li>Ábrelos en la compu: vas a escribir.</li>
+  </ul>
+</aside>
+
+<div class="cards">
+
+<Card n={1} color="amarillo" emoji="🧩" title="Blockly Games" etiqueta="Juego">
+  <Block label="Aprendes lógica">
+    Armas bloques para sacar a un personaje de un laberinto. Todavía no escribes código.
+
+    <Btn href="https://blockly.games/?lang=es" meta="En español" track="jugar-01">Jugar Blockly Games</Btn>
+  </Block>
+  <Block label="Por dónde empezar">
+    Entra a **Laberinto**. Si nunca has movido bloques, haz antes el **Rompecabezas**.
+  </Block>
+  <Avanza n={1} share>Terminas todo el laberinto.</Avanza>
+</Card>
+
+<Card n={2} color="rosa" emoji="⚔️" title="CodeCombat" etiqueta="Juego">
+  <Block label="Aprendes a escribir tus primeras líneas">
+    Tu héroe solo se mueve si escribes la instrucción. Eliges Python o JavaScript.
+
+    <Btn href="https://codecombat.com/play/dungeon" meta="En español · tiene versión de pago" track="jugar-02">Jugar CodeCombat</Btn>
+  </Block>
+  <Block label="Por dónde empezar">
+    El link abre el primer mundo, **El calabozo de Kithgard**. Si no aparece en español, cámbialo en el menú de arriba. No pagues nada para empezar.
+  </Block>
+  <Avanza n={2} share>Escribes un bucle sin copiarlo.</Avanza>
+</Card>
+
+<Card n={3} color="verde" emoji="🌱" title="Learn Git Branching" etiqueta="Juego">
+  <Block label="Aprendes Git">
+    Escribes comandos y ves cómo se mueven las ramas de tu proyecto.
+
+    <Btn href="https://learngitbranching.js.org/?locale=es_MX" meta="En español" track="jugar-03">Jugar Learn Git Branching</Btn>
+  </Block>
+  <Block label="Por dónde empezar">
+    Cierra el mensaje de bienvenida y escribe `levels` para ver los niveles. Haz solo la primera secuencia, la de introducción.
+  </Block>
+  <Avanza n={3} share>Terminas la introducción y sabes explicar qué es una rama.</Avanza>
+</Card>
+
+<Card n={4} color="azul" emoji="🏝️" title="SQL Island" etiqueta="Juego">
+  <Block label="Aprendes bases de datos">
+    Tu avión cayó en una isla. Para escapar, tienes que hacer consultas.
+
+    <Btn href="https://sql-island.informatik.uni-kl.de/" meta="En español" track="jugar-04">Jugar SQL Island</Btn>
+  </Block>
+  <Block label="Por dónde empezar">
+    Presiona **Continuar** y lee lo que te dicen. Abajo están las tres tablas de la isla: aldea, habitante y objeto. Las vas a usar todo el juego.
+  </Block>
+  <Avanza n={4} share>Logras salir de la isla.</Avanza>
+</Card>
+
+<Card n={5} color="lila" emoji="🐸" title="Flexbox Froggy" etiqueta="Juego">
+  <Block label="Aprendes web">
+    Acomodas ranas en su hoja escribiendo CSS, que es lo que le da forma a una página.
+
+    <Btn href="https://flexboxfroggy.com/#es" meta="En español · 24 niveles" track="jugar-05">Jugar Flexbox Froggy</Btn>
+  </Block>
+  <Block label="Por dónde empezar">
+    Por el nivel 1. Cada nivel te dice qué instrucción usar; pruébalas todas y mira qué hace la rana.
+  </Block>
+  <Avanza n={5} ultimo share>Pasas el nivel 24, el último.</Avanza>
+</Card>
+
+</div>
+
+<Section id="despues-title" label="Cuando termines" title="Haz algo tuyo">
+  Un juego no te hace programador, pero te quita el miedo a escribir la primera línea. Lo que sigue es construir: [5 proyectos, del más fácil al más difícil](/5-things/5-proyectos/).
+
+  <div class="step__actions">
+    <ShareButton />
+  </div>
+</Section>

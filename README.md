@@ -15,6 +15,10 @@ src/
       crea-tus-reglas.prompt.txt
       elige-tus-conectores.mdx  prompt y lista de conectores (CTA «MCP»)
       elige-tus-conectores.prompt.txt
+      5-proyectos.mdx         5 proyectos con casillas (CTA «PROYECTOS»)
+      5-juegos.mdx            5 juegos con casillas (CTA «JUEGOS»)
+      tu-profe-de-programacion.mdx  prompt para aprender con IA (CTA «PROFE»)
+      tu-profe-de-programacion.prompt.txt
     */_plantilla.mdx          esqueletos (el «_» hace que no se publiquen)
   content.config.ts           qué campos lleva cada guía y cada recurso (se validan al compilar)
   components/                 piezas: botones, tarjeta, bloques, bloque final, pie
@@ -55,6 +59,9 @@ Todo está en `src/site.ts`:
   - Crea tu skill: `https://the-tito.github.io/5-things/crea-tu-skill/?ref=dm-skill`
   - Crea tus reglas: `https://the-tito.github.io/5-things/crea-tus-reglas/?ref=dm-reglas`
   - Elige tus conectores: `https://the-tito.github.io/5-things/elige-tus-conectores/?ref=dm-mcp`
+  - 5 proyectos: `https://the-tito.github.io/5-things/5-proyectos/?ref=dm-proyectos`
+  - 5 juegos: `https://the-tito.github.io/5-things/5-juegos/?ref=dm-juegos`
+  - Tu profe de programación: `https://the-tito.github.io/5-things/tu-profe-de-programacion/?ref=dm-profe`
 - Revisa la vista previa en el [depurador de Meta](https://developers.facebook.com/tools/debug/) y abre el link desde Instagram en tu celular, no solo desde Chrome.
 
 ## Ramas (Git Flow)
@@ -91,7 +98,9 @@ Versiones: una guía o un recurso nuevo sube el número de en medio (`1.1.0`); u
 4. Quita `borrador: true` cuando esté lista. La portada la agrega sola.
 5. Publícala siguiendo el flujo de ramas de arriba.
 
-El contenido se escribe en Markdown dentro del `.mdx` (negritas, `código`, párrafos) y las piezas especiales son componentes: `<Card>`, `<Why>`, `<Start>`, `<Step>`, `<Ignore>`, `<Pills>`, `<Glossary>`, `<Prompt>`, `<Weeks>`, `<Tools>`, `<Conectores>`, `<Btn>`, `<CopyButton>`, `<ShareButton>`. En los títulos, `*palabra*` lleva el resaltado de marcador.
+El contenido se escribe en Markdown dentro del `.mdx` (negritas, `código`, párrafos) y las piezas especiales son componentes: `<Card>`, `<Why>`, `<Start>`, `<Step>`, `<Ignore>`, `<Pills>`, `<Glossary>`, `<Prompt>`, `<Weeks>`, `<Tools>`, `<Conectores>`, `<Btn>`, `<CopyButton>`, `<ShareButton>`, `<Block>`, `<Avanza>`, `<Terminal>`. En los títulos, `*palabra*` lleva el resaltado de marcador.
+
+Un recurso con tarjetas y casillas lleva el campo `temas`: activa la barra de progreso y el contador, igual que en las guías (ejemplo: `5-proyectos.mdx`). El número de temas debe coincidir con el de tarjetas.
 
 **Para no romper nada:** el progreso guardado y las métricas dependen de `guide` y de los atributos `data-*` que `app.js` lee (`data-step`, `data-copy`, `data-track`…). Si cambias un componente, revisa que las páginas publicadas sigan generando los mismos atributos.
 
@@ -123,5 +132,10 @@ Eventos que se registran en GoatCounter, con el `guide` de cada página como pre
 | `mcp/copiar` · `mcp/copiar-abajo` | prompt copiado (botón de arriba / de abajo) |
 | `mcp/compartir` | «Mándatelo a tu compu» |
 | `mcp/canal` · `mcp/perfil` | clic en el bloque final |
+| `proyectos/ayuda-01` … `05` | clic en el link de ayuda de un proyecto |
+| `proyectos/hecho-01` … `05` · `juegos/hecho-01` … `05` | casilla marcada |
+| `juegos/jugar-01` … `05` | clic para abrir un juego |
+| `profe/copiar` · `profe/copiar-abajo` · `profe/copiar-recordatorio` | prompt copiado |
+| `proyectos/`, `juegos/`, `profe/` + `compartir`, `canal`, `perfil` | igual que en las demás páginas |
 
-Las visitas que llegan con `?ref=reel-antes`, `?ref=dm-skill`, `?ref=dm-reglas` o `?ref=dm-mcp` aparecen en **Top referrers** con ese nombre. Para filtrar una página en el panel, escribe su prefijo (`antes/`, `skill/`, `reglas/`, `mcp/`) o `5-things` en «Filter paths». A los 7 días, anota: comentarios ANTES → visitas con ese ref → clics al canal.
+Las visitas que llegan con `?ref=reel-antes`, `?ref=dm-skill`, `?ref=dm-reglas`, `?ref=dm-mcp`, `?ref=dm-proyectos`, `?ref=dm-juegos` o `?ref=dm-profe` aparecen en **Top referrers** con ese nombre. Para filtrar una página en el panel, escribe su prefijo (`antes/`, `skill/`, `reglas/`, `mcp/`, `proyectos/`, `juegos/`, `profe/`) o `5-things` en «Filter paths». A los 7 días, anota: comentarios ANTES → visitas con ese ref → clics al canal.

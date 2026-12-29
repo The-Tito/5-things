@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8">
+<!-- Fuente de la imagen para compartir. `npm run og` la captura a 1200×630 → public/assets/og/tu-profe-de-programacion.png -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..600,0..100&family=IBM+Plex+Mono:wght@500;600&family=Inter:opsz,wght@14..32,400..700&display=swap">
+<link rel="stylesheet" href="../src/styles/base.css">
+<style>
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+  body{background-size:32px 32px;padding:0}
+  .og{position:relative;width:1200px;height:630px;padding:58px 80px;box-sizing:border-box}
+  .og .kicker{font-size:22px;margin-bottom:26px}
+  .og .display{font-size:100px;line-height:.92}
+  .og .lede{font-size:30px;max-width:15ch;margin-top:28px;color:var(--ink-2)}
+  .og .by{position:absolute;left:80px;bottom:48px;font-family:var(--f-mono);font-size:22px;font-weight:600;letter-spacing:.04em}
+  .hl::before{animation:none!important}
+  .chat{position:absolute;right:70px;bottom:64px;width:480px;display:grid;gap:18px}
+  .chat p{margin:0;padding:22px 28px;border-radius:26px;font-family:var(--f-text);font-weight:600;font-size:27px;line-height:1.25;box-shadow:0 18px 40px -18px rgba(22,22,24,.35)}
+  .chat .me{justify-self:end;background:var(--ink);color:var(--paper);border-bottom-right-radius:6px;rotate:1.2deg}
+  .chat .ia{justify-self:start;background:var(--lila);color:#161618;border-bottom-left-radius:6px;rotate:-1.4deg}
+</style></head>
+<body>
+<div class="og">
+  <p class="kicker">Recursos <b>Prompt</b></p>
+  <h1 class="display">Tu <span class="hl">profe</span> de<br>programación</h1>
+  <p class="lede">Un prompt para aprender, no para copiar.</p>
+  <p class="by">@_antonio.selvas</p>
+  <div class="chat" aria-hidden="true">
+    <p class="me">Dame el código.</p>
+    <p class="ia">Te doy una pista. ¿Qué crees que pasa en la línea 2?</p>
+  </div>
+</div>
+</body></html>
