@@ -98,7 +98,7 @@ Versiones: una guía o un recurso nuevo sube el número de en medio (`1.1.0`); u
 4. Quita `borrador: true` cuando esté lista. La portada la agrega sola.
 5. Publícala siguiendo el flujo de ramas de arriba.
 
-El contenido se escribe en Markdown dentro del `.mdx` (negritas, `código`, párrafos) y las piezas especiales son componentes: `<Card>`, `<Why>`, `<Start>`, `<Step>`, `<Ignore>`, `<Pills>`, `<Glossary>`, `<Prompt>`, `<Weeks>`, `<Tools>`, `<Conectores>`, `<Btn>`, `<CopyButton>`, `<ShareButton>`, `<Block>`, `<Avanza>`, `<Terminal>`. En los títulos, `*palabra*` lleva el resaltado de marcador.
+El contenido se escribe en Markdown dentro del `.mdx` (negritas, `código`, párrafos) y las piezas especiales son componentes: `<Card>`, `<Why>`, `<Start>`, `<Step>`, `<Ignore>`, `<Pills>`, `<Glossary>`, `<Prompt>`, `<Weeks>`, `<Tools>`, `<Conectores>`, `<Btn>`, `<CopyButton>`, `<ShareButton>`, `<Block>`, `<Avanza>`, `<Terminal>`, `<Invita>`. En los títulos, `*palabra*` lleva el resaltado de marcador.
 
 Un recurso con tarjetas y casillas lleva el campo `temas`: activa la barra de progreso y el contador, igual que en las guías (ejemplo: `5-proyectos.mdx`). El número de temas debe coincidir con el de tarjetas.
 
@@ -133,6 +133,7 @@ Eventos que se registran en GoatCounter, con el `guide` de cada página como pre
 | `mcp/compartir` | «Mándatelo a tu compu» |
 | `mcp/canal` · `mcp/perfil` | clic en el bloque final |
 | `proyectos/ayuda-01` … `05` | clic en el link de ayuda de un proyecto |
+| `proyectos/mandar-proyecto` | clic en «Mándamelo por Instagram» |
 | `proyectos/hecho-01` … `05` · `juegos/hecho-01` … `05` | casilla marcada |
 | `juegos/jugar-01` … `05` | clic para abrir un juego |
 | `profe/copiar` · `profe/copiar-abajo` · `profe/copiar-recordatorio` | prompt copiado |

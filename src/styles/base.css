@@ -489,6 +489,16 @@ body.all-done .tally { box-shadow: var(--shadow), inset 0 0 0 2px var(--accent);
 .block code { white-space: normal; overflow-wrap: anywhere; }
 .avanza__txt { font-weight: 600; font-size: 1.1rem; line-height: 1.4; text-wrap: pretty; }
 
+/* Invitación al inicio de una página */
+.invita {
+  margin: 0 0 3.25rem;
+  padding: 1.35rem 1.25rem 1.25rem;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tema) var(--tint-hi), var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tema-ink) 22%, transparent);
+}
+.invita__txt { margin: .6rem 0 1.1rem; line-height: 1.5; text-wrap: pretty; }
+
 /* Ventana de ejemplo: el programa funcionando */
 .term {
   margin: 0 0 1.6rem;

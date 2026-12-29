@@ -31,17 +31,22 @@ cta:
   perfil:
     label: ¿En cuál vas?
     title: Enséñame el que termines
-    body: "Mándame por DM tu proyecto, aunque esté feo. Voy subiendo lo que construyo, lo que se me rompe y lo que sí me funcionó."
+    body: "Mándamelo por DM y lo subo a mis historias. Voy subiendo lo que construyo, lo que se me rompe y lo que sí me funcionó."
     button: Ir a mi perfil
     fine: ¿Te atoraste? Cuéntame en cuál y en qué paso.
 ---
 import Btn from "../../components/Btn.astro";
 import ShareButton from "../../components/ShareButton.astro";
+import Invita from "../../components/Invita.astro";
 import Terminal from "../../components/Terminal.astro";
 import Card from "../../components/guia/Card.astro";
 import Block from "../../components/guia/Block.astro";
 import Avanza from "../../components/guia/Avanza.astro";
 import Section from "../../components/guia/Section.astro";
+
+<Invita label="Quiero ver el tuyo" title="Mándame tu proyecto por DM y lo subo a mis historias" button="Mándamelo por Instagram" track="mandar-proyecto">
+  Cuando termines uno, mándame una captura o un video, aunque esté feo. Dime cuál de los cinco es y si quieres que te etiquete.
+</Invita>
 
 <aside class="note" aria-label="Cómo usar esta lista">
   <p class="label">Cómo usar esta lista</p>
