@@ -1,0 +1,15 @@
+---
+/* La señal para avanzar, con su casilla. `ultimo` cambia el texto en la última tarjeta. */
+import Check from "./Check.astro";
+import ShareButton from "../ShareButton.astro";
+interface Props { n: number; ultimo?: boolean; share?: boolean }
+const { n, ultimo = false, share = false } = Astro.props;
+---
+<div class="block avanza">
+  <p class="label">{ultimo ? "Ya quedó cuando…" : "Pasa al siguiente cuando…"}</p>
+  <p class="avanza__txt"><slot /></p>
+  <div class="step__actions">
+    <Check n={n} label="Ya lo cumplí" />
+    {share && <ShareButton step={n} />}
+  </div>
+</div>

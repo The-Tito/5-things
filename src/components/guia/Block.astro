@@ -1,0 +1,9 @@
+---
+/* Bloque genérico de una tarjeta: etiqueta + contenido en Markdown (párrafos, listas, pasos). */
+interface Props { label: string }
+const { label } = Astro.props;
+---
+<div class="block">
+  <p class="label">{label}</p>
+  <slot />
+</div>

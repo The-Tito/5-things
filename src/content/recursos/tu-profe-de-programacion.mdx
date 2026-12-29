@@ -1,0 +1,79 @@
+---
+guide: profe
+etiqueta: Prompt
+titulo: Tu *profe* de programación
+lede: Pega este prompt al empezar un chat. Tu IA te da pistas y te pregunta, en lugar de darte el código.
+descripcion: Un prompt para que la IA te enseñe a programar sin darte el código. Cópialo y pégalo. Por @_antonio.selvas.
+og:
+  titulo: Tu profe de programación
+  descripcion: Un prompt para que la IA te dé pistas y no el código. Cópialo y pégalo.
+  imagen: assets/og/tu-profe-de-programacion.png
+  alt: "Tu profe de programación: un prompt para aprender, no para copiar"
+portada:
+  emoji: 🤖
+  color: lila
+  resumen: Un prompt para que tu IA te dé pistas y te pregunte, en lugar de darte el código.
+  accion: Copiar el prompt
+actualizado: 2027-01-05
+# Quita esta línea el día que salga el carrusel, después de probar el prompt.
+borrador: true
+cta:
+  canal:
+    label: Canal de difusión
+    title: ¿Te dio el código?
+    body: "En mi canal voy compartiendo lo que estoy construyendo con IA, lo que se me rompe y lo que sí me funcionó."
+    button: Unirme al canal
+    meta: Sin spam · tres mensajes a la semana
+  perfil:
+    label: ¿Ya lo probaste?
+    title: Cuéntame si te dio el código
+    body: "Respóndeme por DM con lo que te contestó. Voy subiendo lo que construyo con IA, lo que se me rompe y lo que sí me funcionó."
+    button: Ir a mi perfil
+---
+import Btn from "../../components/Btn.astro";
+import CopyButton from "../../components/CopyButton.astro";
+import ShareButton from "../../components/ShareButton.astro";
+import Tools from "../../components/Tools.astro";
+import Section from "../../components/guia/Section.astro";
+import prompt from "./tu-profe-de-programacion.prompt.txt?raw";
+
+<div class="cover-action">
+  <Btn copy="prompt-profe" copyRaw track="copiar" meta="Pégalo en el chat que ya usas">Copiar prompt</Btn>
+</div>
+
+<aside class="note" aria-label="Cómo usarlo">
+  <p class="label">Cómo usarlo</p>
+  <ul class="note__lines">
+    <li>1 · Copia el prompt y pégalo en un chat nuevo.</li>
+    <li>2 · Cambia la línea final por lo que quieres aprender.</li>
+    <li>3 · Contesta aunque no estés seguro. De eso se trata.</li>
+  </ul>
+</aside>
+
+<Section id="prompt-title" label="El prompt" title="Lo que vas a pegar">
+  <div class="prompt prompt--full">
+    <pre class="prompt__text prompt__text--full" id="prompt-profe">{prompt.trim()}</pre>
+    <CopyButton target="prompt-profe" raw track="copiar-abajo" />
+  </div>
+  <p class="copy-hint">¿No se copió? Mantén presionado el texto y elige «Seleccionar todo».</p>
+</Section>
+
+<Section id="tema-title" label="La última línea" title="Qué poner en «Hoy quiero aprender»" intro="Una sola cosa y pequeña. «Python» es demasiado; esto sí cabe en un rato:">
+  <Tools items={[
+    ["Condiciones", "que diga si un número es par"],
+    ["Bucles", "que cuente del 10 al 1"],
+    ["Listas", "que encuentre el número mayor"],
+    ["Funciones", "que calcule una propina"],
+  ]} />
+</Section>
+
+<Section id="olvido-title" label="Si se le olvida" title="Recuérdaselo" intro="En un chat largo puede volver a darte el código. Pégale esto:">
+  <div class="prompt">
+    <p class="prompt__text" id="prompt-recordatorio">Recuerda las reglas: no me des el código resuelto. Dame una sola pista y espera mi respuesta.</p>
+    <CopyButton target="prompt-recordatorio" track="copiar-recordatorio" label="Copiar recordatorio" />
+  </div>
+  <div class="step__actions">
+    <ShareButton />
+  </div>
+  <p class="aside-line">¿No sabes qué construir? Empieza por <a href="/5-things/5-proyectos/">estos 5 proyectos</a>.</p>
+</Section>

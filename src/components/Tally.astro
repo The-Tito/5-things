@@ -1,0 +1,14 @@
+---
+/* Contador grande de la portada: «0 de 5 hechos». */
+interface Props { temas: { color: string }[] }
+const { temas } = Astro.props;
+---
+<div class="tally">
+  <div class="tally__num" aria-hidden="true"><span data-count>0</span></div>
+  <div class="tally__txt">
+    <strong><span class="tally__todo">de {temas.length} hechos</span><a class="tally__done" href="#cierre">de {temas.length} · ¿y ahora? ↓</a></strong>
+    <div class="tally__bar" aria-hidden="true">
+      {temas.map((t, i) => <i class={`t-${t.color}`} data-bar={i + 1}></i>)}
+    </div>
+  </div>
+</div>
