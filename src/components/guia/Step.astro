@@ -1,6 +1,6 @@
 ---
 /* «Tu primer paso» con la casilla «Hecho» (n = número del tema). */
-import Icon from "../Icon.astro";
+import Check from "./Check.astro";
 import ShareButton from "../ShareButton.astro";
 interface Props { n: number; time?: string; where?: string; share?: boolean }
 const { n, time = "20 min", where, share = false } = Astro.props;
@@ -9,11 +9,7 @@ const { n, time = "20 min", where, share = false } = Astro.props;
   <p class="label">Tu primer paso <span class="tag">{time}</span> {where && <span class="tag tag--ghost">{where}</span>}</p>
   <slot />
   <div class="step__actions">
-    <label class="check">
-      <input type="checkbox" data-step={n}>
-      <span class="check__box" aria-hidden="true"><Icon name="check" /></span>
-      <span class="check__txt"><span class="off">Marcar como hecho</span><span class="on">¡Hecho!</span></span>
-    </label>
+    <Check n={n} />
     {share && <ShareButton step={n} />}
   </div>
 </div>

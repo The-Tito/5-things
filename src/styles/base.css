@@ -469,6 +469,42 @@ body.all-done .tally { box-shadow: var(--shadow), inset 0 0 0 2px var(--accent);
   font-size: .78rem; font-weight: 600;
 }
 
+/* Listas y pasos escritos en Markdown dentro de un bloque */
+.block > :is(ul, ol):not([class]) { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.block > :is(ul, ol):not([class]) > li { position: relative; padding-left: 2.1rem; line-height: 1.5; text-wrap: pretty; }
+.block > ul:not([class]) > li::before {
+  content: ""; position: absolute; left: .5rem; top: .52em;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--tema); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tema-ink) 45%, transparent);
+}
+.block > ol:not([class]) > li { counter-increment: paso; }
+.block > ol:not([class]) > li::before {
+  content: counter(paso); position: absolute; left: 0; top: .05em;
+  display: grid; place-items: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: color-mix(in srgb, var(--tema) var(--tint-hi), var(--card));
+  font-family: var(--f-mono); font-size: .75rem; font-weight: 600;
+}
+.block > :is(p, ul, ol):not(.label) + .btn, .block > .btn + p { margin-top: 1rem; }
+.block code { white-space: normal; overflow-wrap: anywhere; }
+.avanza__txt { font-weight: 600; font-size: 1.1rem; line-height: 1.4; text-wrap: pretty; }
+
+/* Ventana de ejemplo: el programa funcionando */
+.term {
+  margin: 0 0 1.6rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--card));
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  overflow: hidden;
+}
+.term__bar { display: flex; align-items: center; gap: .35rem; padding: .6rem .9rem; border-bottom: 1px solid var(--line); font-family: var(--f-mono); font-size: .78rem; font-weight: 600; color: var(--ink-2); }
+.term__bar i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.term__bar span { margin-left: .4rem; }
+.term__body { margin: 0; padding: .85rem .9rem 1rem; font-family: var(--f-mono); font-size: .88rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.term__l { display: block; color: var(--ink-2); }
+.term__l--in { color: var(--ink); }
+.term__l--fin { color: var(--tema-ink); font-weight: 600; }
+
 /* Etiquetas pequeñas (20 min, contexto) */
 .tag {
   display: inline-flex; align-items: center; gap: .3rem;
@@ -742,6 +778,8 @@ body.all-done .tally { box-shadow: var(--shadow), inset 0 0 0 2px var(--accent);
 .copy-hint { margin-top: .9rem; text-align: center; font-size: .85rem; line-height: 1.45; color: var(--ink-3); }
 /* Recurso: la acción principal va justo debajo de la portada */
 .cover--recurso { padding-bottom: 1.6rem; }
+.cover--recurso[data-cover] { padding-bottom: 2.5rem; }
+.section + .cards { margin-top: 4rem; }
 .cover-action { margin-bottom: 3.25rem; }
 
 /* ---------- Plan del mes ---------- */

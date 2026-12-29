@@ -1,0 +1,18 @@
+---
+/* Barra de progreso fija: aparece al pasar la portada. La usan las guías y los recursos con casillas. */
+interface Props { titulo: string; temas: { corto: string; color: string }[] }
+const { titulo, temas } = Astro.props;
+---
+<header class="topbar" aria-label="Tu progreso">
+  <div class="wrap topbar__in">
+    <a class="topbar__title" href="#inicio">{titulo}</a>
+    <div class="topbar__progress">
+      <ul class="dots" aria-label="Ir a un tema">
+        {temas.map((t, i) => (
+          <li><a href={`#t${i + 1}`} class={`t-${t.color}`} data-dot={i + 1} aria-label={`${i + 1} · ${t.corto}`}></a></li>
+        ))}
+      </ul>
+      <span class="count-pill"><span data-count>0</span>/{temas.length}</span>
+    </div>
+  </div>
+</header>

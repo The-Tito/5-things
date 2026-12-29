@@ -61,6 +61,8 @@ const recursos = defineCollection({
   loader: glob({ pattern: "[^_]*.mdx", base: "./src/content/recursos" }),
   schema: pagina.extend({
     etiqueta: z.string(),                     // kicker y sticker: «Prompt», «Plantilla»…
+    // Opcional: tarjetas con casilla. Activa la barra de progreso y el contador.
+    temas: z.array(z.object({ corto: z.string(), color })).min(1).optional(),
   }),
 });
 
