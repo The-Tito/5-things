@@ -1,6 +1,6 @@
 # Cambios
 
-## Sin publicar
+## 1.5.0 · 29 dic 2026
 
 - Recurso nuevo «5 proyectos para empezar»: qué debe hacer cada uno, en qué orden armarlo y la señal para avanzar.
 - En borrador (sin aparecer en la portada): «5 juegos para empezar» y «Tu profe de programación».
